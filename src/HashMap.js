@@ -25,13 +25,20 @@ export class HashMap {
     if (this.buckets[bucketIndex] === undefined) {
       // is slot empty ?
       this.buckets[bucketIndex] = node; // yes, assign
-    } else if (this.buckets[bucketIndex].key === key) {
-      // is slot.key == slot.key ?
-      this.buckets[bucketIndex].value = value; // then overwrite the value of that slot
-      // what if the bucketIndex was in a linked list ? ask chatgpt later or do it yourself
-    } else if (this.buckets[bucketIndex] !== undefined) {
-      // is slot NOT empty ?
-      this.buckets[bucketIndex].nextNode = node; // add it to the chain of nodes
+    } else {
+      // slot is NOT empty, so walk the chain
+      let current = this.buckets[bucketIndex]; // start at the first node
+      while (current) {
+        if (current.key === key) {
+          current.value = value; // same key? overwrite, then stop
+          return;
+        }
+        if (current.nextNode == null) {
+          current.nextNode = node; // last node in the chain? add the new one after it
+          return;
+        }
+        current = current.nextNode; // otherwise move to the next node and repeat
+      }
     }
   }
 }
