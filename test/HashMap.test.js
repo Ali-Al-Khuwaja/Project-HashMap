@@ -30,7 +30,40 @@ describe('set', () => {
     const key = 'apple'; // what to hash - for testing only
     const bucketIndex = map.hash(key); // hash it - for testing only
     map.set('apple', 'green'); // set hashed value as key and a value to it
-    map.set('apple', 'red'); // overwrite it 
+    map.set('apple', 'red'); // overwrite it
     expect(map.buckets[bucketIndex].value).toBe('red');
+  });
+  test('appends to the end of the chain with three colliding keys', () => {
+    const map = new HashMap();
+    map.hash = () => 0;
+    map.set('apple', 'green');
+    map.set('banana', 'yellow');
+    map.set('cherry', 'red');
+
+    expect(map.buckets[0].key).toBe('apple');
+    expect(map.buckets[0].nextNode.key).toBe('banana');
+    expect(map.buckets[0].nextNode.nextNode.key).toBe('cherry');
+  });
+});
+describe('get', () => {
+  test('returns undefined on non existing keys', () => {
+    const map = new HashMap(); // Create hashmap
+    expect(map.get('wow')).toBe(undefined);
+  });
+  test('returns a value of a key', () => {
+    const map = new HashMap(); // Create hashmap
+    const key = 'apple'; // what to hash - for testing only
+    const bucketIndex = map.hash(key); // hash it - for testing only
+    map.set('apple', 'green'); // set hashed value as key and a value to it
+    expect(map.get('apple')).toBe('green');
+  });
+  test('returns a value of a key inside of a linked list', () => {
+    const map = new HashMap();
+    map.hash = () => 0;
+    map.set('apple', 'green');
+    map.set('banana', 'yellow');
+    map.set('cherry', 'red');
+
+    expect(map.get('cherry')).toBe('red');
   });
 });
