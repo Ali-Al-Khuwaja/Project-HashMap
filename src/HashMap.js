@@ -33,11 +33,40 @@ export class HashMap {
           current.value = value; // same key? overwrite, then stop
           return;
         }
-        if (current.nextNode == null) {
+        if (current.nextNode === null) {
           current.nextNode = node; // last node in the chain? add the new one after it
           return;
         }
         current = current.nextNode; // otherwise move to the next node and repeat
+      }
+    }
+  }
+  get(key) {
+    let hashedIndex = this.hash(key); //where
+    if (this.buckets[hashedIndex] === undefined) {
+      // bucket is empty
+      return undefined;
+    } else {
+      // else , search through linked nodes
+      let current = this.buckets[hashedIndex];
+
+      while (current) {
+        // while current node is not a null
+        if (current.nextNode === null) {
+          // the bucket is not a linked list @
+          if (current.key === key) {
+            return current.value;
+          } else {
+            return undefined;
+          }
+        } else {
+          // the bucket IS a linked list
+          if (current.key === key) {
+            return current.value;
+          } else {
+            current = current.nextNode;
+          }
+        }
       }
     }
   }
