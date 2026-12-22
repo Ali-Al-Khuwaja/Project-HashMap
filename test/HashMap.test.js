@@ -66,4 +66,13 @@ describe('get', () => {
 
     expect(map.get('cherry')).toBe('red');
   });
+  test('returns undefined when key is not in an occupied bucket', () => {
+    const map = new HashMap();
+    map.hash = () => 0;
+
+    map.set('apple', 'green');
+    map.set('banana', 'yellow');
+
+    expect(map.get('pear')).toBeUndefined();
+  });
 });
